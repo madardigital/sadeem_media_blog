@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدونة سديم بدر الحربي الإعلامية</title>
+  <meta name="description" content="مدونة إعلامية تعرض كتابات وأعمال سديم بدر الحربي في العلاقات العامة، التواصل المؤسسي، الرصد الإعلامي، وصناعة المحتوى." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --card: #ffffff;
+      --text: #18212b;
+      --muted: #6b7280;
+      --primary: #7b5a3a;
+      --primary-dark: #503722;
+      --accent: #d6c2a8;
+      --line: #e6ded4;
+      --soft: #fbf8f3;
+      --shadow: 0 18px 50px rgba(24, 33, 43, 0.08);
+      --radius: 26px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Tajawal", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(214, 194, 168, 0.35), transparent 32%),
+        linear-gradient(180deg, var(--bg), #ffffff 52%, var(--soft));
+      color: var(--text);
+      line-height: 1.9;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(247, 244, 239, 0.84);
+      border-bottom: 1px solid rgba(230, 222, 212, 0.8);
+    }
+
+    .nav-inner {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 10px 30px rgba(123, 90, 58, 0.22);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: #3f4650;
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .nav-links a {
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      padding: 92px 0 62px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 72px);
+      line-height: 1.15;
+      margin: 0 0 18px;
+      letter-spacing: -1.4px;
+      color: var(--primary-dark);
+    }
+
+    .hero p {
+      max-width: 720px;
+      color: #47505c;
+      font-size: 20px;
+      margin: 0 0 30px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 16px;
+      font-weight: 800;
+      transition: 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 16px 34px rgba(123, 90, 58, 0.24);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary-dark);
+      border-color: var(--line);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .profile-card {
+      background: rgba(255,255,255,0.78);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-top {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #f0e4d4, #8c6a4b);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .profile-card h2 {
+      margin: 0;
+      color: var(--primary-dark);
+      font-size: 24px;
+      line-height: 1.3;
+    }
+
+    .profile-card span {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .mini-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      color: #3f4650;
+      font-weight: 600;
+    }
+
+    section {
+      padding: 54px 0;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      color: var(--primary-dark);
+      font-size: clamp(28px, 4vw, 42px);
+      letter-spacing: -0.6px;
+    }
+
+    .section-heading p {
+      max-width: 560px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.86);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 12px 36px rgba(24, 33, 43, 0.06);
+    }
+
+    .card .tag {
+      display: inline-flex;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f2eadf;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      color: #22303d;
+      font-size: 22px;
+      line-height: 1.45;
+    }
+
+    .card p {
+      margin: 0;
+      color: #5b6470;
+      font-size: 16px;
+    }
+
+    .featured {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .quote-box {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .quote-box p {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .quote-box small {
+      color: rgba(255,255,255,0.75);
+      font-weight: 700;
+      margin-top: 24px;
+    }
+
+    .article-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .article {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: start;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .article-number {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: var(--soft);
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .article h3 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      color: var(--primary-dark);
+    }
+
+    .article p {
+      margin: 0;
+      color: #5b6470;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: #38414c;
+      font-weight: 700;
+    }
+
+    .contact {
+      background: rgba(255,255,255,0.86);
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 22px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .contact h2 {
+      margin: 0 0 8px;
+      color: var(--primary-dark);
+      font-size: 34px;
+    }
+
+    .contact p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 34px 0;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    @media (max-width: 860px) {
+      .nav-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .hero {
+        padding-top: 56px;
+      }
+
+      .hero-grid,
+      .featured,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="الانتقال إلى بداية الصفحة">
+        <span class="brand-mark">س</span>
+        <span>سديم بدر الحربي</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">نبذة</a>
+        <a href="#articles">الكتابات</a>
+        <a href="#works">الأعمال</a>
+        <a href="#skills">المهارات</a>
+        <a href="#contact">التواصل</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">مدونة إعلامية شخصية</div>
+          <h1>مساحة لعرض أفكاري في العلاقات العامة وصناعة المحتوى</h1>
+          <p>
+            خريجة علاقات عامة أكتب عن التواصل المؤسسي، الصورة الذهنية، الرصد الإعلامي،
+            وتنظيم الفعاليات، مع اهتمام بتقديم المحتوى بأسلوب واضح ومهني.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#articles">استعراض الكتابات</a>
+            <a class="btn btn-secondary" href="mailto:sadeembader6@gmail.com">تواصل عبر البريد</a>
+          </div>
+        </div>
+
+        <aside class="profile-card" id="about">
+          <div class="profile-top">
+            <div class="avatar">س</div>
+            <div>
+              <h2>سديم بدر الحربي</h2>
+              <span>علاقات عامة | تواصل مؤسسي | محتوى إعلامي</span>
+            </div>
+          </div>
+          <ul class="mini-list">
+            <li><span>التخصص</span><strong>إعلام - علاقات عامة</strong></li>
+            <li><span>الاهتمامات</span><strong>فعاليات، علاقات، محتوى</strong></li>
+            <li><span>الخبرة</span><strong>Marketing & Sales - DIOR Fashion</strong></li>
+          </ul>
+        </aside>
+      </div>
+    </header>
+
+    <section id="articles">
+      <div class="container">
+        <div class="section-heading">
+          <h2>كتابات ومقالات مختارة</h2>
+          <p>نماذج محتوى يمكن تطويرها لاحقًا بإضافة مقالات جديدة، روابط، وصور داعمة.</p>
+        </div>
+
+        <div class="featured">
+          <div class="quote-box">
+            <p>الإعلام المؤثر لا يكتفي بنقل الخبر، بل يبني المعنى ويعزز الثقة ويصنع صورة ذهنية راسخة.</p>
+            <small>رؤية تحريرية للمدونة</small>
+          </div>
+
+          <div class="article-list">
+            <article class="article">
+              <div class="article-number">01</div>
+              <div>
+                <h3>دور العلاقات العامة في بناء الصورة الذهنية</h3>
+                <p>
+                  قراءة في أهمية التخطيط الاتصالي والرسائل المتسقة في تعزيز حضور المؤسسة وثقة الجمهور.
+                </p>
+              </div>
+            </article>
+
+            <article class="article">
+              <div class="article-number">02</div>
+              <div>
+                <h3>الرصد الإعلامي كأداة لفهم اتجاهات الجمهور</h3>
+                <p>
+                  كيف يساعد الرصد الإعلامي في تحليل التغطيات، قياس الانطباع العام، وتطوير القرارات الاتصالية.
+                </p>
+              </div>
+            </article>
+
+            <article class="article">
+              <div class="article-number">03</div>
+              <div>
+                <h3>تنظيم الفعاليات بين التجربة والانطباع</h3>
+                <p>
+                  الفعالية الناجحة تصنع تجربة متكاملة تبدأ من التخطيط وتنتهي بصورة ذهنية إيجابية لدى الحضور.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="works">
+      <div class="container">
+        <div class="section-heading">
+          <h2>نماذج أعمال</h2>
+          <p>أعمال يمكن ربطها لاحقًا بملفات PDF أو صفحات مستقلة داخل المدونة.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <span class="tag">تقرير تغطية</span>
+            <h3>ملتقى المكتسبات الخليجية</h3>
+            <p>
+              تقرير مصور يوثق محاور الملتقى، الجلسات، ودور الإعلام الخليجي في إبراز المكتسبات.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="tag">رصد إعلامي</span>
+            <h3>ملف رصد إعلامي لوزارة التجارة</h3>
+            <p>
+              تنظيم للتغطيات الصحفية خلال شهر مارس مع تلخيص للمحاور والطابع الإعلامي العام.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="tag">تصميم توعوي</span>
+            <h3>مطوية تعريفية</h3>
+            <p>
+              محتوى تعريفي بصياغة مختصرة وتصميم بصري مناسب للجمهور المستهدف.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <h2>المهارات والأدوات</h2>
+          <p>مجالات أعمل على تطويرها وتوظيفها في المحتوى والتواصل المؤسسي.</p>
+        </div>
+
+        <div class="skills" aria-label="قائمة المهارات">
+          <span class="skill">إدارة التواصل عبر مواقع التواصل الاجتماعي</span>
+          <span class="skill">التسويق</span>
+          <span class="skill">التصميم</span>
+          <span class="skill">Canva</span>
+          <span class="skill">Photoshop</span>
+          <span class="skill">Premiere</span>
+          <span class="skill">كتابة التقارير</span>
+          <span class="skill">الرصد الإعلامي</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact">
+          <div>
+            <h2>للتواصل</h2>
+            <p>يسعدني استقبال فرص التعاون والتدريب والعمل في مجالات العلاقات العامة والمحتوى الإعلامي.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:sadeembader6@gmail.com">sadeembader6@gmail.com</a>
+            <a class="btn btn-secondary" target="_blank" rel="noopener" href="https://www.linkedin.com/in/sadeem-al-harbi-aa8a75242?utm_source=share_via&utm_content=profile&utm_medium=member_ios">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> سديم بدر الحربي — مدونة إعلامية شخصية
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
